@@ -69,8 +69,8 @@ services:
     ports:
       - "8003:8000"
     environment:
-      POSTGRES_URL: postgresql://myuser:pgpwd@postgres:5432/postgres
-      AMQP_URL: amqp://guest:guest@rabbitmq:5672/
+      DATABASE_URL: postgresql://myuser:pgpwd@postgres:5432/postgres
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
     depends_on:
       postgres:
         condition: service_healthy
@@ -82,9 +82,9 @@ services:
     ports:
       - "8004:8000"
     environment:
-      POSTGRES_URL: postgresql://myuser:pgpwd@postgres:5432/postgres
-      AMQP_URL: amqp://guest:guest@rabbitmq:5672/
-      CATALOG_SERVICE_URL: http://catalog_service:80
+      DATABASE_URL: postgresql://myuser:pgpwd@postgres:5432/postgres
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      CATALOG_SERVICE_URL: http://catalog_service:8000
     depends_on:
       postgres:
         condition: service_healthy
