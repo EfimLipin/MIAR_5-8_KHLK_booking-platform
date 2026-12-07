@@ -69,7 +69,7 @@ jobs:
             echo "Running tests for $service"
 
             docker compose -f docker-compose.yaml exec -T \
-              $service pytest -q tests/
+              "$service" python -m pytest -q tests/
 
           done
 

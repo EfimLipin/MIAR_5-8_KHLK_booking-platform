@@ -6,3 +6,4 @@ aio-pika
 pydantic
 pydantic-settings
 pytest
+requests

@@ -1,7 +1,7 @@
 import requests
 from uuid import uuid4
 
-BASE_URL = "http://localhost:8003/api"
+BASE_URL = "http://localhost:80/api"
 
 def test_create_search():
     resp = requests.post(f"{BASE_URL}/search",
