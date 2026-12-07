@@ -32,3 +32,57 @@ jobs:
             customer_service \
             trip_reviews_service \
             kaikhan_services
+        
+      - name: Start infrastructure
+        run: |
+          docker compose -f docker-compose.yaml up -d \
+            postgres \
+            mongo \
+            rabbitmq
+
+      - name: Start microservices
+        run: |
+          docker compose -f docker-compose.yaml up -d \
+            search_service \
+            documents_service \
+            catalog_service \
+            partner_service \
+            customer_service \
+            trip_reviews_service \
+            kaikhan_services
+
+      - name: Run all developed tests
+        run: |
+          set -e
+
+          services="
+          search_service
+          documents_service
+          catalog_service
+          partner_service
+          customer_service
+          trip_reviews_service
+          kaikhan_services
+          "
+
+          for service in $services; do
+            echo "Running tests for $service"
+
+            docker compose -f docker-compose.yaml exec -T \
+              $service pytest -q tests/
+
+          done
+
+      - name: Collect Docker logs
+        if: failure()
+        run: |
+          docker compose -f docker-compose.yaml logs \
+            --no-color > compose-logs.txt || true
+
+      - name: Upload Docker logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-logs
+          path: compose-logs.txt
+          if-no-files-found: ignore
