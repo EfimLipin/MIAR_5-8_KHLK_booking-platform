@@ -1,0 +1,46 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+
+  - job_name: 'search_service'
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - 'search_service:80'
+
+  - job_name: 'documents_service'
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - 'documents_service:80'
+
+  - job_name: 'catalog_service'
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - 'catalog_service:8000'
+
+  - job_name: 'partner_service'
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - 'partner_service:8000'
+
+  - job_name: 'customer_service'
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - 'customer_service:8000'
+
+  - job_name: 'trip_reviews_service'
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - 'trip_reviews_service:8000'
+
+  - job_name: 'kaikhan_services'
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - 'kaikhan_services:8000'

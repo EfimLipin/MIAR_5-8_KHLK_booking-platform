@@ -12,3 +12,4 @@ pymongo==4.19.0
 aio-pika==9.5.7
 email-validator==2.3.0
 requests
+prometheus-fastapi-instrumentator

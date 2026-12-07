@@ -28,6 +28,15 @@ async def lifespan(app):
 
 app=FastAPI(title='Booking Service' if MODE=='booking' else 'Payment Service',version='1.0.0',lifespan=lifespan,
             description='Учебный локальный сервис. Платежи моделируются без банковского провайдера и без списания денег.')
+
+from prometheus_fastapi_instrumentator import Instrumentator
+
+Instrumentator().instrument(app).expose(
+    app,
+    endpoint="/metrics",
+    include_in_schema=False
+)
+
 @app.exception_handler(DomainError)
 async def domain_error(request,error): return JSONResponse(status_code=error.status,content={'detail':error.detail})
 def booking_lookup(key):

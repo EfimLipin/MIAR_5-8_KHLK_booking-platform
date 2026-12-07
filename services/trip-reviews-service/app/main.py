@@ -56,6 +56,15 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Поездка и отзывы", version="1.0.0", lifespan=lifespan)
+
+from prometheus_fastapi_instrumentator import Instrumentator
+
+Instrumentator().instrument(app).expose(
+    app,
+    endpoint="/metrics",
+    include_in_schema=False
+)
+
 app.include_router(router)
 app.add_exception_handler(HTTPException, http_error_handler)
 app.add_exception_handler(RequestValidationError, validation_error_handler)

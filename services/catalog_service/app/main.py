@@ -10,6 +10,14 @@ import asyncio
 
 app = FastAPI(title="Catalog Service")
 
+from prometheus_fastapi_instrumentator import Instrumentator
+
+Instrumentator().instrument(app).expose(
+    app,
+    endpoint="/metrics",
+    include_in_schema=False
+)
+
 # Создаём таблицы при старте (для простоты)
 Base.metadata.create_all(bind=engine)
 

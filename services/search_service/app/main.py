@@ -5,6 +5,14 @@ from app import rabbitmq
 
 app = FastAPI(title="Search Service")
 
+from prometheus_fastapi_instrumentator import Instrumentator
+
+Instrumentator().instrument(app).expose(
+    app,
+    endpoint="/metrics",
+    include_in_schema=False
+)
+
 @app.on_event("startup")
 async def startup():
     loop = asyncio.get_event_loop()

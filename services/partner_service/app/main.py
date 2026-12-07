@@ -8,6 +8,15 @@ import uuid
 import asyncio
 
 app = FastAPI(title="Partner Service")
+
+from prometheus_fastapi_instrumentator import Instrumentator
+
+Instrumentator().instrument(app).expose(
+    app,
+    endpoint="/metrics",
+    include_in_schema=False
+)
+
 Base.metadata.create_all(bind=engine)
 
 def get_service(db: Session = Depends(get_db)):
