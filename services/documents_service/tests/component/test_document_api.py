@@ -1,7 +1,7 @@
 import requests
 from uuid import uuid4
 
-BASE_URL = "http://localhost:8004/api"
+BASE_URL = "http://localhost:80/api"
 
 def test_create_and_get_document():
     booking_id = uuid4().hex
