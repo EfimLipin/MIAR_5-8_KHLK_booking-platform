@@ -1,0 +1,34 @@
+name: Tourism Platform CI/CD
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+jobs:
+
+  ci:
+    name: Build and Test All Microservices
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose
+        run: |
+          docker compose -f docker-compose.yaml config
+
+      - name: Build all microservices
+        run: |
+          docker compose -f docker-compose.yaml build \
+            search_service \
+            documents_service \
+            catalog_service \
+            partner_service \
+            customer_service \
+            trip_reviews_service \
+            kaikhan_services
