@@ -34,7 +34,45 @@ services:
 
     restart: unless-stopped
 
+  loki:
+    image: grafana/loki:latest
+
+    container_name: tourism_loki
+
+    ports:
+      - "3100:3100"
+
+    command:
+      - "-config.file=/etc/loki/local-config.yaml"
+
+    volumes:
+      - loki_data:/loki
+
+    restart: unless-stopped
+
+  alloy:
+    image: grafana/alloy:latest
+
+    container_name: tourism_alloy
+
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - /etc/alloy/config.alloy
+
+    ports:
+      - "12345:12345"
+
+    volumes:
+      - ./observability/config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+    depends_on:
+      - loki
+
+    restart: unless-stopped
 
 volumes:
   prometheus_data:
   grafana_data:
+  loki_data:

@@ -1,0 +1,46 @@
+discovery.docker "booking" {
+  host = "unix:///var/run/docker.sock"
+
+  refresh_interval = "5s"
+}
+
+
+discovery.relabel "booking" {
+
+  targets = discovery.docker.booking.targets
+
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex = "/(.*)"
+    target_label = "container"
+  }
+
+}
+
+
+loki.source.docker "booking" {
+
+  host = "unix:///var/run/docker.sock"
+
+  targets = discovery.docker.booking.targets
+
+  relabel_rules = discovery.relabel.booking.rules
+
+  labels = {
+    job = "booking-platform",
+  }
+
+  forward_to = [loki.write.booking.receiver]
+
+  refresh_interval = "5s"
+
+}
+
+
+loki.write "booking" {
+
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+
+}
