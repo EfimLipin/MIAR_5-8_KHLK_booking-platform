@@ -5,6 +5,13 @@ from app.schemas.base import Base
 from app.database import engine
 from app import rabbitmq
 
+import logging
+from app.logging_config import configure_logging
+
+configure_logging("documents_service")
+
+logger = logging.getLogger(__name__)
+
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Documents Service")
@@ -21,5 +28,6 @@ Instrumentator().instrument(app).expose(
 async def startup():
     loop = asyncio.get_event_loop()
     asyncio.ensure_future(rabbitmq.consume(loop))
+    logger.info("Documents service started")
 
 app.include_router(document_router)

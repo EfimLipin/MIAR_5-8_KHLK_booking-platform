@@ -10,6 +10,9 @@ from .models import Base,BookingInput,PaymentInput,serialize
 from .repositories import Repository
 from .services import Service,DomainError
 from .messaging import publish,consume
+from app.logging_config import configure_logging
+
+configure_logging("kaikhan_services")
 
 MODE=os.environ.get('SERVICE_MODE','booking')
 engine=create_engine(os.environ['DATABASE_URL'],pool_pre_ping=True)

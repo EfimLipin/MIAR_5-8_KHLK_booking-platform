@@ -1,6 +1,9 @@
 import aio_pika
 import json
 from app.config import settings
+import logging
+
+logger = logging.getLogger(__name__)
 
 async def publish_event(event_type: str, payload: dict):
     connection = await aio_pika.connect_robust(settings.rabbitmq_url)
@@ -24,4 +27,10 @@ async def start_consumer():
 async def process_message(message: aio_pika.IncomingMessage):
     async with message.process():
         data = json.loads(message.body.decode())
-        print(f"[CATALOG] Received event: {data}")
+        logger.info(
+            "RabbitMQ event received",
+            extra={
+                "event_type": data.get("event"),
+                "routing_key": message.routing_key
+            }
+        )

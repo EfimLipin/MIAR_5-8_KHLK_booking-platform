@@ -13,8 +13,11 @@ from app.messaging.publisher import RabbitPublisher
 from app.messaging.consumer import consume_forever
 from app.repositories.trip_repository import TripRepository
 from app.services.trip_service import TripService
+from app.logging_config import configure_logging
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+configure_logging("trip_reviews_service")
+
+#logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 
 
 async def completion_worker(database, publisher, stop_event: asyncio.Event):

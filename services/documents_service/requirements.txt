@@ -8,3 +8,4 @@ pydantic-settings
 pytest
 requests
 prometheus-fastapi-instrumentator
+python-json-logger==3.3.0

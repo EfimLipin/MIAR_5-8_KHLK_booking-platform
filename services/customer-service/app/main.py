@@ -9,8 +9,11 @@ from app.core.database import init_db
 from app.core.errors import http_error_handler, validation_error_handler, unhandled_error_handler
 from app.core.request_context import request_id_var
 from app.messaging.publisher import RabbitPublisher
+from app.logging_config import configure_logging
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+configure_logging("customer_service")
+
+#logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 
 
 @asynccontextmanager

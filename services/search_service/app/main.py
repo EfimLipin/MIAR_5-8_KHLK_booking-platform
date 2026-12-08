@@ -1,7 +1,13 @@
 import asyncio
+import logging
 from fastapi import FastAPI
 from app.routers.search_router import router as search_router
 from app import rabbitmq
+from app.logging_config import configure_logging
+
+configure_logging("search_service")
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Search Service")
 
@@ -17,5 +23,6 @@ Instrumentator().instrument(app).expose(
 async def startup():
     loop = asyncio.get_event_loop()
     asyncio.ensure_future(rabbitmq.consume(loop))
-
+    logger.info("Search service started")
+    
 app.include_router(search_router)

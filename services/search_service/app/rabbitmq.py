@@ -1,7 +1,10 @@
-import json, traceback
+import json
+import logging
 from aio_pika import connect_robust, IncomingMessage
 from pymongo import MongoClient
 from app.settings import settings
+
+logger = logging.getLogger(__name__)
 
 async def process_event(msg: IncomingMessage):
     try:
@@ -14,7 +17,9 @@ async def process_event(msg: IncomingMessage):
             col.delete_one({"tour_id": data["tour_id"]})
         await msg.ack()
     except Exception:
-        traceback.print_exc()
+        logger.exception(
+            "Failed to process RabbitMQ event"
+        )
         await msg.nack(requeue=True)
 
 async def consume(loop) -> None:
@@ -25,5 +30,11 @@ async def consume(loop) -> None:
     await queue.bind(exchange, routing_key="tour.published")
     await queue.bind(exchange, routing_key="tour.unpublished")
     await queue.consume(process_event)
-    print("Search service: RabbitMQ consuming started")
+    logger.info(
+        "RabbitMQ consumer started",
+        extra={
+            "queue": "search_events_queue",
+            "exchange": "tour_events"
+        }
+    )
     return connection

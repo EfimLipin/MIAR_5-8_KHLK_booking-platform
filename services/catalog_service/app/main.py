@@ -7,6 +7,13 @@ from app.models import Tour
 from app.rabbitmq import publish_event, start_consumer
 import uuid
 import asyncio
+import logging
+
+from app.logging_config import configure_logging
+
+configure_logging("catalog_service")
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(title="Catalog Service")
 

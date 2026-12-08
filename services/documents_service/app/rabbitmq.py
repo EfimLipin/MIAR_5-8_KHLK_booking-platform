@@ -1,4 +1,5 @@
-import json, traceback
+import json
+import logging
 from aio_pika import connect_robust, IncomingMessage
 from app.settings import settings
 from app.database import SessionLocal
@@ -18,7 +19,9 @@ async def process_event(msg: IncomingMessage):
             service.cancel_by_booking(data["booking_id"])
         await msg.ack()
     except Exception:
-        traceback.print_exc()
+        logger.exception(
+            "Failed to process RabbitMQ event"
+        )
         await msg.nack(requeue=True)
 
 async def consume(loop) -> None:
@@ -29,5 +32,11 @@ async def consume(loop) -> None:
     await queue.bind(exchange, routing_key="payment.completed")
     await queue.bind(exchange, routing_key="booking.canceled")
     await queue.consume(process_event)
-    print("Documents service: RabbitMQ consuming started")
+    logger.info(
+        "RabbitMQ consumer started",
+        extra={
+            "queue": "documents_events_queue",
+            "exchange": "tour_events"
+        }
+    )
     return connection
